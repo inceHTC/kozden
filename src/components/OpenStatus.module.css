@@ -1,0 +1,9 @@
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; white-space: nowrap; }
+.status b { font-weight: 600; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.open i { background: #4caf50; box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.18); }
+.closed i { background: var(--pepper); }
+.light { color: var(--ink); }
+.light span { color: var(--muted); }
+.dark { color: var(--bone); }
+.dark span { color: rgba(249, 246, 240, 0.75); }
