@@ -195,7 +195,6 @@ export function Footer() {
         <div className={styles.footerBrand}>
           <Image src="/images/logo-gold.png" alt={business.name} width={1200} height={752} sizes="160px" />
           <p>{business.tagline} · {business.since}&apos;den beri</p>
-          <a href="/hakkimizda" className={styles.footLink}>Hakkımızda</a>
         </div>
         <div>
           <p className={styles.footLabel}>Ziyaret</p>

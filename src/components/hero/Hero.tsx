@@ -58,7 +58,7 @@ export default function Hero({ videoSrc, mobileVideoSrc }: Props) {
       ...heroLines[i],
       vis: 0,
     }));
-    // ---------- Kaydırma kilidi: video ilk turunu bitirene kadar sayfa aşağı kaymaz ----------
+    // ---------- Kaydırma kilidi: açılışta kısa süre sayfa aşağı kaymaz ----------
     let locked = false;
     const setLock = (on: boolean, glide = false) => { locked = on; window.dispatchEvent(new CustomEvent("koz:lock", { detail: { on, glide } })); };
     function unlock() { if (locked) setLock(false); }
@@ -76,7 +76,19 @@ export default function Hero({ videoSrc, mobileVideoSrc }: Props) {
     // bir bağlantıya tıklanırsa (Menüyü gör, Sipariş ver...) kilit hemen açılır
     const onClick = (e: MouseEvent) => { if ((e.target as HTMLElement).closest("a")) unlock(); };
     document.addEventListener("click", onClick, true);
-    const failsafe = window.setTimeout(unlock, 30000); // her ihtimale karşı en geç 30 sn
+    // Kısa ve akıllı kilit:
+    // - kullanıcı aşağı kaydırmaya çalışırsa ~1 sn sonra (açılıştan en az MIN_LOCK sonra) yumuşakça aşağı iner
+    // - hiç denemezse kilit MAX_LOCK sonunda sessizce açılır (sayfa kendiliğinden inmez)
+    const MIN_LOCK = 4000, GRACE = 1000, MAX_LOCK = 10000;
+    const lockedAt = performance.now();
+    let glideTimer = 0;
+    const onWantsDown = () => {
+      if (!locked || glideTimer) return;
+      const wait = Math.max(GRACE, MIN_LOCK - (performance.now() - lockedAt));
+      glideTimer = window.setTimeout(finish, wait);
+    };
+    window.addEventListener("koz:wants-down", onWantsDown);
+    const failsafe = window.setTimeout(unlock, MAX_LOCK);
     // video döngüde olduğu için "ended" gelmez: sona yaklaşınca ya da başa dönünce kilidi aç
     let lastT = 0;
     const onTime = () => {
@@ -244,7 +256,8 @@ export default function Hero({ videoSrc, mobileVideoSrc }: Props) {
 
     return () => {
       cancelAnimationFrame(raf); io.disconnect(); timers.forEach(clearTimeout);
-      clearTimeout(failsafe); document.removeEventListener("click", onClick, true); v.removeEventListener("error", unlock);
+      clearTimeout(failsafe); clearTimeout(glideTimer); window.removeEventListener("koz:wants-down", onWantsDown);
+      document.removeEventListener("click", onClick, true); v.removeEventListener("error", unlock);
       v.removeEventListener("timeupdate", onTime);
       unlock();
       window.removeEventListener("resize", resize);

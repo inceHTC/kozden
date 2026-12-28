@@ -12,7 +12,7 @@ import styles from "./Nav.module.css";
 // Ana sayfadaki bölümler (#...) ve ayrı sayfalar (/...)
 const LINKS = [
   { href: "#menu", label: "Menü" },
-  { href: "/hakkimizda", label: "Hakkımızda" },
+  { href: "#hikaye", label: "Hikâye" },
   { href: "#rezervasyon", label: "Rezervasyon" },
   { href: "#ziyaret", label: "Ziyaret" },
 ];
@@ -51,7 +51,7 @@ export default function Nav() {
         </Link>
 
         <nav className={styles.links} aria-label="Ana menü">
-          {LINKS.map((l) => <Link key={l.href} href={to(l.href)} aria-current={l.href === "/hakkimizda" && !home ? "page" : undefined}>{l.label}</Link>)}
+          {LINKS.map((l) => <Link key={l.href} href={to(l.href)}>{l.label}</Link>)}
         </nav>
 
         <div className={styles.right}>

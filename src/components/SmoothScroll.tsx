@@ -28,10 +28,12 @@ export default function SmoothScroll() {
     const allKeys = new Set([...downKeys, "PageUp", "ArrowUp", "Home"]);
     let wantsDown = false;
     let touchY = 0;
-    const onWheel = (e: WheelEvent) => { e.preventDefault(); if (e.deltaY > 0) wantsDown = true; };
+    // ilk aşağı kaydırma denemesi hero'ya bildirilir (kilidi kısaltmak için)
+    const markDown = () => { if (!wantsDown) { wantsDown = true; window.dispatchEvent(new Event("koz:wants-down")); } };
+    const onWheel = (e: WheelEvent) => { e.preventDefault(); if (e.deltaY > 0) markDown(); };
     const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0]?.clientY ?? 0; };
-    const onTouchMove = (e: TouchEvent) => { e.preventDefault(); if (touchY - (e.touches[0]?.clientY ?? 0) > 12) wantsDown = true; };
-    const onKey = (e: KeyboardEvent) => { if (allKeys.has(e.key)) { e.preventDefault(); if (downKeys.has(e.key)) wantsDown = true; } };
+    const onTouchMove = (e: TouchEvent) => { e.preventDefault(); if (touchY - (e.touches[0]?.clientY ?? 0) > 12) markDown(); };
+    const onKey = (e: KeyboardEvent) => { if (allKeys.has(e.key)) { e.preventDefault(); if (downKeys.has(e.key)) markDown(); } };
     const glideDown = () => {
       const hero = document.getElementById("hero");
       const target = (hero?.nextElementSibling as HTMLElement | null) ?? null;

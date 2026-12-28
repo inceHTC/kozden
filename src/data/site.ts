@@ -114,18 +114,3 @@ export const reservation = {
   maxParty: 12,         // üstü için telefonla aranır
 };
 
-// Hakkımızda sayfası (/hakkimizda). Metinleri gerçek bilgilerle güncelleyin.
-export const about = {
-  title: "Bir ocak, bir tarif.",
-  lead: "Közden, meşe kömürü ocağı ve elde dizilen dönerle bir mahalle ocakbaşısı olarak başladı. Bugün de aynı ocağın başındayız.",
-  story: [
-    "Her sabah etimizi dükkânda kendimiz hazırlıyor, şişe elde diziyoruz. Döner meşe kömürünün karşısında saatlerce, acele etmeden pişiyor; dış yüzü kızardıkça siparişe göre kesiliyor.",
-    "Lavaşı gün içinde açıyor, sebzeleri yoğunluğa göre taze doğruyoruz. Menümüzü kısa tutmamızın sebebi basit: her tabağı aynı özenle çıkarabileceğimiz kadarını sunmak.",
-  ],
-  values: [
-    { title: "Meşe kömürü", text: "Ocağımızda gaz yok. Eti meşe kömürünün ateşinde, yavaş yavaş pişiriyoruz." },
-    { title: "Günlük hazırlık", text: "Et her sabah dizilir, lavaş gün içinde açılır, sebzeler taze doğranır." },
-    { title: "Kısa menü", text: "Az çeşit, çok emek. Her tabağı aynı özenle hazırlayabileceğimiz kadar." },
-  ],
-  gallery: ["/images/steps/1.jpg", "/images/ocak.png", "/images/steps/3.jpg", "/images/durum.png", "/images/steps/2.jpg", "/images/steps/4.jpg"],
-};
