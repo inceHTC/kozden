@@ -61,6 +61,22 @@
   .facts { grid-template-columns: 1fr 1fr; }
 }
 
+/* ---------- Rezervasyon ---------- */
+.booking { background: var(--bone); border-top: 1px solid var(--line); }
+.bookingGrid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(36px, 6vw, 88px); align-items: start; }
+.bookingIntro { position: sticky; top: calc(var(--nav-h) + 32px); }
+.bookingIntro :global(.h2) { margin-top: 14px; }
+.bookingIntro :global(.lead) { margin-top: 16px; }
+.bookingNotes { list-style: none; margin: 32px 0 28px; display: grid; gap: 18px; }
+.bookingNotes li { display: grid; gap: 2px; padding-left: 18px; border-left: 2px solid var(--pepper); }
+.bookingNotes b { font-weight: 600; }
+.bookingNotes span { color: var(--muted); font-size: 16px; }
+.bookingCard { padding: clamp(22px, 3vw, 40px); border-radius: calc(var(--radius) + 4px); background: var(--bone-2); border: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .bookingGrid { grid-template-columns: 1fr; }
+  .bookingIntro { position: static; }
+}
+
 /* ---------- Ziyaret ---------- */
 .visitGrid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(36px, 6vw, 80px); align-items: stretch; }
 .visitBody :global(.h2) { margin-top: 14px; }
@@ -101,7 +117,7 @@
 @media (max-width: 760px) {
   .mobileBar {
     position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 55;
-    display: grid; grid-template-columns: repeat(3, 1fr);
+    display: grid; grid-template-columns: repeat(4, 1fr);
     background: rgba(28, 25, 23, 0.94); backdrop-filter: blur(12px);
     border-radius: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     color: var(--bone);

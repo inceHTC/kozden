@@ -1,9 +1,9 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/hero/Hero";
-import { QuickInfo, Signature, Menu, Story, Visit, Footer, MobileBar } from "@/components/Sections";
+import { QuickInfo, Signature, Menu, Story, Booking, Visit, Footer, MobileBar } from "@/components/Sections";
 import { findVideo } from "@/lib/assets";
 
-// Sayfa akışı: kaydırmalı video → hızlı bilgi → öne çıkanlar → menü → hikâye → ziyaret
+// Sayfa akışı: video → hızlı bilgi → öne çıkanlar → menü → hikâye → rezervasyon → ziyaret
 export default function Home() {
   return (
     <>
@@ -14,6 +14,7 @@ export default function Home() {
         <Signature />
         <Menu />
         <Story />
+        <Booking />
         <Visit />
       </main>
       <Footer />

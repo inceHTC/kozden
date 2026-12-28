@@ -45,3 +45,29 @@ export function todayHours(schedule: Slot[], now = new Date()) {
   const t = schedule.find((s) => s.day === now.getDay());
   return t ? `${t.open} – ${t.close}` : "Kapalı";
 }
+
+/**
+ * Rezervasyon saatleri: seçilen günün açılışından (kapanış - lastSeating) dakikasına kadar, step aralıkla.
+ * Gece yarısını geçen kapanış (ör. 01:00) desteklenir; bugün için şimdiden minNotice dakika sonrası.
+ */
+export function getSlots(
+  schedule: Slot[], date: Date,
+  rules: { slotMinutes: number; lastSeating: number; minNotice: number },
+  now = new Date(),
+): string[] {
+  const s = schedule.find((x) => x.day === date.getDay());
+  if (!s) return [];
+  const open = toMin(s.open);
+  let close = toMin(s.close);
+  if (close <= open) close += 24 * 60; // gece yarısını geçiyor
+  const last = close - rules.lastSeating;
+  const sameDay = date.toDateString() === now.toDateString();
+  const earliest = sameDay ? now.getHours() * 60 + now.getMinutes() + rules.minNotice : -1;
+  const out: string[] = [];
+  for (let m = open; m <= last; m += rules.slotMinutes) {
+    if (m < earliest) continue;
+    const mm = m % (24 * 60);
+    out.push(`${String(Math.floor(mm / 60)).padStart(2, "0")}:${String(mm % 60).padStart(2, "0")}`);
+  }
+  return out;
+}

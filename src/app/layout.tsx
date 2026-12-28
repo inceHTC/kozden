@@ -17,7 +17,7 @@ const body = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "Közden — Ocakbaşı & Dürüm",
+  title: { default: "Közden — Ocakbaşı & Dürüm", template: "%s · Közden" },
   description: "Meşe kömüründe dönen döner, elde açılan lavaş.",
   openGraph: {
     title: "Közden — Ocakbaşı & Dürüm",

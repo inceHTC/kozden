@@ -2,7 +2,8 @@ import Image from "next/image";
 import MenuList from "./MenuList";
 import OpenStatus from "./OpenStatus";
 import StoryVideo from "./StoryVideo";
-import { ArrowIcon, ClockIcon, MenuIcon, PhoneIcon, PinIcon } from "./Icons";
+import Reservation from "./Reservation";
+import { ArrowIcon, CalendarIcon, ClockIcon, MenuIcon, PhoneIcon, PinIcon } from "./Icons";
 import { business, categories, menu, signature, story } from "@/data/site";
 import { findImage, findVideo } from "@/lib/assets";
 import styles from "./sections.module.css";
@@ -122,6 +123,30 @@ export function Story() {
   );
 }
 
+/* ---------- Rezervasyon ---------- */
+export function Booking() {
+  return (
+    <section className={`section ${styles.booking}`} id="rezervasyon" aria-labelledby="booking-title">
+      <div className={`wrap ${styles.bookingGrid}`}>
+        <div className={styles.bookingIntro}>
+          <p className="kicker" data-reveal>Rezervasyon</p>
+          <h2 id="booking-title" className="h2" data-reveal>Masanızı ayırtın</h2>
+          <p className="lead" data-reveal>Tarih, saat ve kişi sayısını seçin; talebiniz bize iletilsin. Onay mesajımızla masanız hazır.</p>
+          <ul className={styles.bookingNotes} data-reveal>
+            <li><b>Onay</b><span>Talebiniz WhatsApp&apos;tan gelir, kısa sürede yanıtlarız.</span></li>
+            <li><b>Bekleme</b><span>Masanız rezervasyon saatinden itibaren 15 dakika tutulur.</span></li>
+            <li><b>Gruplar</b><span>12 kişiden kalabalık gruplar ve özel günler için bizi arayın.</span></li>
+          </ul>
+          <a href={business.phoneHref} className={styles.textLink} data-reveal><PhoneIcon /> {business.phoneDisplay}</a>
+        </div>
+        <div className={styles.bookingCard} data-reveal>
+          <Reservation />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Ziyaret: harita + saatler + eylemler ---------- */
 export function Visit() {
   return (
@@ -170,6 +195,7 @@ export function Footer() {
         <div className={styles.footerBrand}>
           <Image src="/images/logo-gold.png" alt={business.name} width={1200} height={752} sizes="160px" />
           <p>{business.tagline} · {business.since}&apos;den beri</p>
+          <a href="/hakkimizda" className={styles.footLink}>Hakkımızda</a>
         </div>
         <div>
           <p className={styles.footLabel}>Ziyaret</p>
@@ -195,12 +221,13 @@ export function Footer() {
 }
 
 /* ---------- Mobil: altta sabit eylem şeridi ---------- */
-export function MobileBar() {
+export function MobileBar({ base = "" }: { base?: string }) {
   return (
     <nav className={styles.mobileBar} aria-label="Hızlı eylemler">
       <a href={business.phoneHref}><PhoneIcon /> Ara</a>
+      <a href={`${base}#rezervasyon`}><CalendarIcon /> Rezervasyon</a>
       <a href={mapsHref} target="_blank" rel="noopener noreferrer"><PinIcon /> Yol tarifi</a>
-      <a href="#menu"><MenuIcon /> Menü</a>
+      <a href={`${base}#menu`}><MenuIcon /> Menü</a>
     </nav>
   );
 }

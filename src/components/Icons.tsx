@@ -14,6 +14,9 @@ export const ClockIcon = ({ className }: P) => (
 export const MenuIcon = ({ className }: P) => (
   <svg {...base} className={className}><path d="M6 3v18M6 9c2 0 3-1.5 3-3.5V3M3 3v2.5C3 7.5 4 9 6 9M17 3c-2 1.5-3 4-3 7h3v11" /></svg>
 );
+export const CalendarIcon = ({ className }: P) => (
+  <svg {...base} className={className}><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+);
 export const ArrowIcon = ({ className }: P) => (
   <svg {...base} className={className}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
